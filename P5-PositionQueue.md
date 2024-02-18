@@ -13,6 +13,7 @@ class PositionQueue {
     this.shapeEnabled = false;
     this.trailEnabled = false;
     this.textPositionEnabled = false;
+    this.wrapEdgesEnabled = false;
     this.targets = [];
   }
 
@@ -32,6 +33,30 @@ class PositionQueue {
     this.textPositionEnabled = flag;
   }
 
+  enableWrappedEdges(flag){
+    this.wrapEdgesEnabled = flag;
+  }
+
+  // Edge wrapping prevents the ants from traveling out of the canvas view area.
+  #wrapEdges() {
+    if (this.position.x > width) {
+      this.position.x = 0;
+      this.targets.shift();
+    }
+    if (this.position.x < 0) {
+      this.position.x = width;
+      this.targets.shift();
+    }  
+    if (this.position.y > height) { 
+      this.position.y = 0;
+      this.targets.shift();
+    }
+    if (this.position.y < 0) { 
+      this.position.y = height;
+      this.targets.shift();
+    }
+  }
+
   #processMovement() {
     if (this.targets.length === 0) return; // Guard clause to prevent errors if no targets
 
@@ -43,6 +68,9 @@ class PositionQueue {
       this.position.add(direction);
     } else {
       this.targets.shift();
+    }
+    if(this.wrapEdgesEnabled){
+      this.#wrapEdges();
     }
   }
 
@@ -86,32 +114,6 @@ class PositionQueue {
       this.#drawTrail();
     }
   }
-}
-
-let moveQueue;
-
-function setup() {
-  createCanvas(640, 360);
-  background(255);
-  let position = createVector(100, 100);
-  let velocity = createVector(0, 0);
-  moveQueue = new PositionQueue(position, velocity); 
-  moveQueue.enableShape(true); 
-  moveQueue.enableTrail(true);
-  moveQueue.enableDrawPositionText(true);
-  frameRate(60);
-
-  textSize(15);
-  textAlign(CENTER, CENTER);
-}
-
-function draw() {
-  background(255);
-  moveQueue.draw();
-}
-
-function mousePressed() {
-  moveQueue.addPosition({x: mouseX, y: mouseY});
 }
 
 ```
