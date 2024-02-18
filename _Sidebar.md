@@ -2,3 +2,4 @@
 * [Getting Started](Getting-started)
 * [Boiler Plate](Boilerplate)
   * [Object Interface](Object-Interface)
+  * [P5 Template](P5-Template)
