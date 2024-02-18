@@ -4,4 +4,4 @@
   * [Object Interface](Object-Interface)
   * [P5 Template](P5-Template)
 * [P5 Mouse](P5-Mouse)
-* [P5 MovementQueue](P5-MovementQueue)
+* [P5 PositionQueue](P5-PositionQueue)
