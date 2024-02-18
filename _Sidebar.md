@@ -5,3 +5,5 @@
   * [P5 Template](P5-Template)
 * [P5 Mouse](P5-Mouse)
 * [P5 PositionQueue](P5-PositionQueue)
+* [P5 Objects](P5-Objects)
+* [P5 Custom Shapes](P5-CustomShapes)
