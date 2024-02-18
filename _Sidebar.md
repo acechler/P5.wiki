@@ -1,3 +1,3 @@
 * [Home Page](Home)
-* Quick Start
-  * [Getting Started](Getting-started)
+* [Getting Started](Getting-started)
+* [Boiler Plate](Boiler-plate)
