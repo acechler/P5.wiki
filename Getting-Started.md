@@ -1,3 +1,19 @@
 # Getting Started
 
-Here is a list of objects and scripts that you can read about and use.
+Template Code (Fixed Origin)
+
+```js
+function setup() {
+    createCanvas(400, 400);
+    rectMode(CENTER);
+    angleMode(DEGREES);
+}
+  
+function draw() {
+    background(0);
+    translate(width/2, height/2);
+    rotate(50);
+    rect(width/2, height/2, 100, 50);
+}
+  
+```
