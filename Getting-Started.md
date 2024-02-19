@@ -36,3 +36,22 @@ function draw() {
     rect(0, 0, 100, 50);
 }
 ```
+
+## Previous Mouse Position
+
+- You can access the previous mouse position compared to the current one.
+
+```js
+function setup() {
+  createCanvas(400, 400);
+  background(255);
+}
+
+function draw() {
+  stroke(0);
+  if (mouseIsPressed) {
+    line(mouseX, mouseY, pmouseX, pmouseY);
+  }
+}
+
+```
