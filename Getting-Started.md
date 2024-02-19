@@ -21,7 +21,8 @@ function draw() {
 
 
 ## Dist function
-Get the distance from a point.
+
+- Get the distance from a point.
 
 ```js
 function draw() {
